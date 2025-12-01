@@ -1,10 +1,11 @@
 import React from "react";
 import { FaTimes } from "react-icons/fa";
+import { API_BASE } from "../api/config";
 
 const ItemModal = ({ item, onClose, onStatusChange, role }) => {
     if (!item) return null;
 
-    const API = "http://localhost:5108/api/lostfound";
+    const API = `${API_BASE}/api/lostfound`;
 
     const handleStatusChange = async (id, action) => {
         try {
@@ -105,7 +106,7 @@ const ItemModal = ({ item, onClose, onStatusChange, role }) => {
                                     src={
                                         img.startsWith("http")
                                             ? img
-                                            : `http://localhost:5108/${img.replace(/\\/g, "/")}`
+                                            : `${import.meta.env.VITE_API_URL}/${img.replace(/\\/g, "/")}`
                                     }
                                     alt={`item-${idx}`}
                                     className="w-full h-40 object-cover rounded-lg border border-gray-700"

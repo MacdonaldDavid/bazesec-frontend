@@ -1,4 +1,5 @@
-const API = "http://localhost:5108/api/visitor";
+import { API_BASE } from "./config";
+const API = `${API_BASE}/api/visitor`;
 
 // ---------- PUBLIC VISITOR APIS ----------
 
@@ -99,22 +100,22 @@ export const adminRejectVisitor = async (id, rejectionComment = "") => {
 
 // 7. Admin checks in visitor
 export const adminCheckInVisitor = async (id) => {
-  const res = await fetch(`http://localhost:5108/api/visitor/admin/${id}/checkin`, {
-    method: "PATCH",
-    headers: authHeader(),
-  });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json.message || "Failed to check in visitor");
-  return json.data;
+    const res = await fetch(`${API_BASE}/api/visitor/admin/${id}/checkin`, {
+        method: "PATCH",
+        headers: authHeader(),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || "Failed to check in visitor");
+    return json.data;
 };
 
 // 8. Admin checks out visitor
 export const adminCheckoutVisitor = async (id) => {
-  const res = await fetch(`http://localhost:5108/api/visitor/admin/${id}/checkout`, {
-    method: "PATCH",
-    headers: authHeader(),
-  });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json.message || "Failed to check out visitor");
-  return json.data;
+    const res = await fetch(`${API_BASE}/api/visitor/admin/${id}/checkout`, {
+        method: "PATCH",
+        headers: authHeader(),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || "Failed to check out visitor");
+    return json.data;
 };

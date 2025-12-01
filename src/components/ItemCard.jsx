@@ -11,7 +11,7 @@ const ItemCard = ({ item, onOpen, role }) => {
         item.images?.[0]
             ? item.images[0].startsWith("http")
                 ? item.images[0]
-                : `http://localhost:5108/${item.images[0].replace(/\\/g, "/")}`
+                : `${import.meta.env.VITE_API_URL}/${item.images[0].replace(/\\/g, "/")}`
             : "/placeholder.png";
 
     return (

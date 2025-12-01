@@ -1,4 +1,5 @@
-const API = "http://localhost:5108/api/AnonymousTips";
+import { API_BASE } from "./config";
+const API = `${API_BASE}/api/AnonymousTips`;
 
 const authHeader = () => ({
     Authorization: `Bearer ${localStorage.getItem("token")}`,

@@ -1,4 +1,5 @@
-const API = "http://localhost:5108/api/emergency";
+import { API_BASE } from "./config";
+const API = `${API_BASE}/api/emergency`;
 
 const authHeader = () => ({
     Authorization: `Bearer ${localStorage.getItem("token")}`,

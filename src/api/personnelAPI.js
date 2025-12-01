@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:5108/api/personnel";
+import { API_BASE } from "./config";
+const API_URL = `${API_BASE}/api/personnel`;
 
 // GET all personnel (grouped by guardpost)
 export const fetchPersonnel = async () => {
